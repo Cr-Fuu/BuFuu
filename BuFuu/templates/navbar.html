@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <!-- NAVBAR FULL WIDTH -->
+    <header class="header">
+        <img src="{% static 'img/navbarbufuu2.png' %}" alt="Logo BuFuu">
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="{% url 'inicio' %}" class="nav-link">Inicio</a></li>
+            <li><a href="{% url 'menu' %}" class="nav-link">Menu</a></li>
+            <li><a href="url 'sobre-nosotros" class="nav-link">Sobre Nosotros</a></li>
+            <li><a href="{% url 'quienes_somos' %}" class="nav-link">Quiénes somos</a></li>
+
+            <li><a href="#contacto" class="nav-link">Contactos</a></li>
+            <li><a href="#opciones" class="nav-link">Opciones</a></li>
+            <li><a href="https://worldcoin.org/join/16KL0U7" target="_blank" class="nav-link">✨Enlace✨</a></li>
+            <li><a href="{% url 'carrito_compras' %}" class="boton-carrito">Ver carrito</a></li>
+
+            {% if user.is_authenticated %}
+            <li>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-link">Cerrar Sesión</button>
+                </form>
+            </li>
+            {% else %}
+            <li><a href="{% url 'login' %}" class="nav-link">Iniciar Sesión</a></li>
+            <li><a href="{% url 'register' %}" class="nav-link">Registrarse</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <!-- CONTENIDO NORMAL -->
+    <div class="container">
+        <!-- aquí va el resto de tu página -->
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+{% load static %}
+{% load humanize %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/menu.css' %}">
+    <title>Menú</title>
+</head>
+
+<body>
+    {% include 'navbar.html' %}
+    
+    <section id="menu" class="section">
+        <div class="grid-container">
+            {% if productos %}
+            {% for producto in productos %}
+         
+            <div class="grid-item">
+                {% if producto.imagen %}
+                    <img class="img-producto" src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+                {% else %}
+                    <p class="no-imagen">No hay imagen disponible</p>
+        
+                {% endif %}
+
+                <p class="titulo">
+                    {% if user.is_staff %}
+                        <form action="{% url 'actualizar_nombre' producto.id %}" method="post" class="d-inline">
+                            {% csrf_token %}
+                            <input type="text" name="nombre" value="{{ producto.nombre }}" style="width: 100%;
+margin-bottom: 5px;">
+                            <input type="hidden" name="producto_id" value="{{ producto.id }}">
+                            <button type="submit" class="btn btn-info btn-sm">Aplicar cambios</button>
+                        </form>
+         
+                    {% else %}
+                        {{ producto.nombre }}
+                    {% endif %}
+                </p>
+
+                <p class="titulo">
+                    {% if user.is_staff %}
+                        <form action="{% url 'actualizar_precio' producto.id %}" method="post" class="d-inline">
+     
+                            {% csrf_token %}
+                            <input type="number" name="precio" value="{{ producto.precio }}" class="form-controls" style="width: 100px;
+margin-bottom: 5px;" step="1">
+                            <button type="submit" class="btn btn-info btn-bt">Aplicar cambios</button>
+                        </form>
+                    {% else %}
+                   
+                    ${{ producto.precio | floatformat:0|intcomma }}
+                    {% endif %}
+                </p>
+
+                <p>
+                   
+                    Calificación: {{ producto.calificacion }}
+                    {% for estrella in producto.estrellas_lista %}
+                        {{ estrella }} 
+                    {% endfor %}
+                </p>
+
+      
+                {% if user.is_staff %}
+                <form action="{% url 'actualizar_estrellas' producto.id %}" method="post">
+                    {% csrf_token %}
+                  
+                    <button type="submit" name="action" value="decrease" class="btn btn-outline-primary btn-sm">-</button>
+                    <button type="submit" name="action" value="increase" class="btn btn-outline-secondary btn-sm">+</button>
+                </form>
+
+                <form action="{% url 'eliminar_producto' producto.id %}" method="post" class="d-inline">
+      
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                </form>
+                {% endif %}
+
+                <div class="d-flex justify-content-end align-items-center">
+                    <form action="{% url 'agregar_al_carrito' producto.id %}" method="post" class="d-inline-block">
+                        {% csrf_token %}
+                        <button type="submit" class="agregar-carrito btn btn-success btn-sm">Agregar al Carrito</button>
+   
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+            
+            
+            {% else %}
+       
+            <p class="text-center">No hay productos disponibles.</p>
+            {% endif %}
+        </div>
+        
+        {% if user.is_staff %}
+        <div class="admin-actions">
+            <a href="{% url 'agregar_producto' %}" class="boton-admin">Agregar Producto</a>
+            <a href="/api/"  class="boton-api">Ver API</a>
+        </div>
+        {% endif %}
+        
+    </section>
+
+</body>
+
+</html>

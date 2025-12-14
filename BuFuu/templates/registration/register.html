@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    
+    <link rel="stylesheet" href="{% static 'css/register.css' %}"> 
+    
+    <title>Crear Cuenta</title>
+</head>
+
+<body>
+    <div id="registro-form" class="container2">
+        <h2>Crear una Cuenta Nueva</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+                <div style="color:red; text-align:center; padding: 10px; border: 1px solid red; margin-bottom: 15px;">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="form-group"> 
+                <label for="id_username">Nombre de Usuario:</label>
+                {{ form.username }}
+                {% for error in form.username.errors %}
+                    <p style="color:red; font-size: 0.9em; text-align: left;">{{ error }}</p>
+                {% endfor %}
+            </div>
+            
+            <div class="form-group"> 
+                <label for="id_email">Correo Electrónico:</label>
+                {{ form.email }}
+                {% for error in form.email.errors %}
+                    <p style="color:red; font-size: 0.9em; text-align: left;">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="form-group"> 
+                <label for="id_password1">Contraseña:</label>
+                {{ form.password1 }}
+                {% for error in form.password1.errors %}
+                    <p style="color:red; font-size: 0.9em; text-align: left;">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="form-group"> 
+                <label for="id_password2">Contraseña (confirmación):</label>
+                {{ form.password2 }}
+                {% for error in form.password2.errors %}
+                    <p style="color:red; font-size: 0.9em; text-align: left;">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <button type="submit">Registrarse</button>
+        </form> 
+    </div>
+</body>
+
+</html>

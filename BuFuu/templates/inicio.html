@@ -1,0 +1,32 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>BuFuu - Inicio</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/inicio.css' %}">
+
+
+</head>
+
+<body>
+    {% include 'navbar.html' %}
+    <main id="content">
+        <!-- Secciones de la SPA -->
+        <section id="inicio" class="section">
+            <h1 class="fondo-texto">Inicio</h1>
+            <p class="fondo-texto">"¡Bienvenidos a nuestro universo cannábico! En nuestra tienda, nos dedicamos
+                apasionadamente a proporcionar los mejores productos para el consumo recreativo de cannabis. Desde
+                los aficionados más experimentados hasta aquellos que recién comienzan su viaje en este emocionante
+                mundo, aquí encontrarán todo lo necesario para una experiencia gratificante y segura. Navega por
+                nuestra amplia selección de artículos de alta calidad, desde variedades premium de cannabis hasta
+                accesorios innovadores que elevan cada momento. Descubre una nueva dimensión de placer y disfrute
+                con nosotros, ¡te damos la bienvenida a la comunidad cannábica!"</p>
+        </section>
+    </main>
+
+</html>
